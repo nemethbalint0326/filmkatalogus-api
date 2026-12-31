@@ -1,0 +1,11 @@
+const router = require("express").Router();
+const c = require("../controllers/movies.controller");
+const v = require("../middlewares/validate");
+const { movieSchema, movieQuerySchema } = require("../schemas/movieSchema");
+router.get("/", v.query(movieQuerySchema), c.list);
+router.post("/", v.body(movieSchema), c.create);
+router.get("/:id", v.id, c.one);
+router.get("/:id/reviews", v.id, c.reviews);
+router.put("/:id", v.id, v.body(movieSchema), c.update);
+router.delete("/:id", v.id, c.remove);
+module.exports = router;

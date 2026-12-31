@@ -1,0 +1,10 @@
+const router = require("express").Router();
+const c = require("../controllers/reviews.controller");
+const v = require("../middlewares/validate");
+const { reviewSchema } = require("../schemas/reviewSchema");
+router.get("/", c.list);
+router.post("/", v.body(reviewSchema), c.create);
+router.get("/:id", v.id, c.one);
+router.put("/:id", v.id, v.body(reviewSchema), c.update);
+router.delete("/:id", v.id, c.remove);
+module.exports = router;
